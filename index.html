@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sreenivasulu Avula — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+
+  <!-- Firebase (only used if you fill in firebaseConfig in config.js — see SETUP.md) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+
+  <script src="config.js" defer></script>
+</head>
+<body>
+
+  <!-- Signal rail: the scroll-progress spine. Fills as you move through the page,
+       markers light up per section — a nod to the signal-processing thread running
+       through the projects below. -->
+  <div class="signal-rail" aria-hidden="true">
+    <div class="signal-rail-fill" id="signalFill"></div>
+    <div class="signal-node" data-target="home"></div>
+    <div class="signal-node" data-target="about"></div>
+    <div class="signal-node" data-target="education"></div>
+    <div class="signal-node" data-target="skills"></div>
+    <div class="signal-node" data-target="experience"></div>
+    <div class="signal-node" data-target="projects"></div>
+    <div class="signal-node" data-target="contact"></div>
+  </div>
+
+  <canvas id="particleCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <header>
+    <nav class="navbar">
+      <h2 class="logo">SREENIVASULU</h2>
+      <ul class="nav-menu">
+        <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects" id="navProjectsLink" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+
+    <!-- HOME -->
+    <section id="home" class="section hero-section">
+      <div class="hero-grid">
+        <div class="hero-text" data-reveal="left">
+          <p class="terminal-line"><span class="prompt">&gt;</span> <span class="type-animation"></span><span class="cursor-blink">|</span></p>
+          <h1>Sreenivasulu<br />Avula</h1>
+          <p class="bio">Passionate about problem-solving, AI/ML, and building high-performance software engineering systems.</p>
+
+          <div class="stat-row">
+            <div class="stat-chip">
+              <span class="stat-value" data-count="9.26" data-decimals="2">0</span>
+              <span class="stat-label">CGPA</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-value" data-count="4">0</span>
+              <span class="stat-label">Shipped Projects</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-value" data-count="2027">0</span>
+              <span class="stat-label">Graduating</span>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <a href="Sreenivasulu's_Resume.pdf" class="btn" download>Download Resume <i class="fas fa-download"></i></a>
+            <a href="#contact" class="btn btn-alt">Contact Me <i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="hero-image" data-reveal="right">
+          <img src="profile.jpg" alt="Sreenivasulu Avula"
+               onerror="this.onerror=null; this.parentElement.classList.add('img-fallback'); this.remove();" />
+          <div class="hero-avatar-fallback">SA</div>
+          <div class="hero-ring"></div>
+        </div>
+      </div>
+      <div class="scroll-cue"><span></span>Scroll</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section fade-in">
+      <div class="content-box about-layout">
+        <div class="about-main" data-reveal="up">
+          <span class="eyebrow">About</span>
+          <h2 class="section-title">Building systems that hold up under load.</h2>
+          <p>I am Avula Sreenivasulu, an aspiring Computer Science Engineer from Nellore, Andhra Pradesh, currently pursuing my B.Tech at Vellore Institute of Technology, Amaravati (VIT-AP).</p>
+          <p>My focus points are high-performance system engineering, algorithm engineering, and competitive programming frameworks — I care as much about how something behaves under pressure as whether it works at all.</p>
+        </div>
+        <div class="about-side" data-reveal="up" data-reveal-delay="150">
+          <div class="info-card">
+            <span class="info-label">Focus Area</span>
+            <span class="info-value">Algorithm Engineering &amp; AI/ML</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Currently</span>
+            <span class="info-value">B.Tech CSE @ VIT-AP</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Based In</span>
+            <span class="info-value">Amaravati, Andhra Pradesh</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section fade-in">
+      <div class="content-box">
+        <span class="eyebrow">Academics</span>
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-reveal="up">
+            <div class="timeline-year">2023 – 2027</div>
+            <div class="timeline-content">
+              <h3>Vellore Institute of Technology, Amaravati (VIT-AP)</h3>
+              <p>B.Tech in Computer Science &amp; Engineering</p>
+              <p class="cgpa">CGPA: 9.26</p>
+            </div>
+          </div>
+          <div class="timeline-item" data-reveal="up" data-reveal-delay="150">
+            <div class="timeline-year">2021 – 2023</div>
+            <div class="timeline-content">
+              <h3>Narayana Junior College</h3>
+              <p>Higher Secondary Education — Physics, Chemistry, Maths (MPC)</p>
+              <p class="cgpa">CGPA: 9.73</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section fade-in">
+      <div class="content-box">
+        <span class="eyebrow">Toolkit</span>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-categories">
+          <div class="skill-category" data-reveal="up">
+            <h4><i class="fas fa-code"></i> Programming Languages</h4>
+            <div class="skills-grid">
+              <div class="skill-tag">Python</div>
+              <div class="skill-tag">Java</div>
+              <div class="skill-tag">C</div>
+              <div class="skill-tag">JavaScript</div>
+              <div class="skill-tag">SQL</div>
+            </div>
+          </div>
+          <div class="skill-category" data-reveal="up" data-reveal-delay="100">
+            <h4><i class="fas fa-layer-group"></i> Frameworks</h4>
+            <div class="skills-grid">
+              <div class="skill-tag">TensorFlow</div>
+              <div class="skill-tag">Keras</div>
+              <div class="skill-tag">MediaPipe</div>
+              <div class="skill-tag">Flask</div>
+            </div>
+          </div>
+          <div class="skill-category" data-reveal="up" data-reveal-delay="200">
+            <h4><i class="fas fa-cubes"></i> Libraries</h4>
+            <div class="skills-grid">
+              <div class="skill-tag">OpenCV</div>
+              <div class="skill-tag">scikit-learn</div>
+              <div class="skill-tag">NumPy</div>
+              <div class="skill-tag">Pandas</div>
+              <div class="skill-tag">Matplotlib</div>
+            </div>
+          </div>
+          <div class="skill-category" data-reveal="up" data-reveal-delay="300">
+            <h4><i class="fas fa-toolbox"></i> Developer Tools &amp; Platforms</h4>
+            <div class="skills-grid">
+              <div class="skill-tag">Git/GitHub</div>
+              <div class="skill-tag">Firebase</div>
+              <div class="skill-tag">Kaggle</div>
+              <div class="skill-tag">Jupyter Notebook</div>
+              <div class="skill-tag">VS Code</div>
+              <div class="skill-tag">IntelliJ IDEA</div>
+              <div class="skill-tag">Arduino IDE</div>
+            </div>
+          </div>
+          <div class="skill-category" data-reveal="up" data-reveal-delay="400">
+            <h4><i class="fas fa-brain"></i> Core Competencies</h4>
+            <div class="skills-grid">
+              <div class="skill-tag">Data Structures &amp; Algorithms</div>
+              <div class="skill-tag">Object-Oriented Programming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section fade-in">
+      <div class="content-box">
+        <span class="eyebrow">Work</span>
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-container">
+          <div class="experience-item" data-reveal="up">
+            <div class="experience-item-top">
+              <div>
+                <h3>Full Stack Web Developer Intern</h3>
+                <p class="company">Corizo Edutech</p>
+              </div>
+              <p class="duration">June 2024 – July 2024</p>
+            </div>
+            <p>Gained critical production development knowledge structuring full-stack data mutations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section fade-in">
+      <div class="content-box">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Work I'm proud of</span>
+            <h2 class="section-title">Top Projects ✨</h2>
+          </div>
+          <button class="view-all-btn" id="triggerDashboardBtn">View Repository Dashboard <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="bento-project-grid" id="curatedProjectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section fade-in">
+      <div class="content-box contact-container-layout">
+        <div class="contact-form-side" data-reveal="left">
+          <span class="eyebrow">Get in touch</span>
+          <h2 class="section-title" style="text-align: left;">Let's Connect</h2>
+          <form id="portfolioContactForm" class="modern-contact-form">
+            <div class="form-group">
+              <label for="form_name">Name</label>
+              <input type="text" id="form_name" required placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="form_email">Email</label>
+              <input type="email" id="form_email" required placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="form_phone">Mobile <span class="optional">(Optional)</span></label>
+              <input type="tel" id="form_phone" placeholder="+91 9999999999" />
+            </div>
+            <div class="form-group">
+              <label for="form_message">Message</label>
+              <textarea id="form_message" rows="4" required placeholder="Hey Sreenivasulu, let's collaborate..."></textarea>
+            </div>
+            <button type="submit" class="btn submit-btn">
+              <span class="btn-label">Send Message</span> <i class="fas fa-paper-plane"></i>
+            </button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+        </div>
+
+        <div class="map-preview-side" data-reveal="right">
+          <div class="map-card" id="telemetryMapCard">
+            <div class="map-card-header">
+              <span><i class="fas fa-globe-americas"></i> Live Telemetry Node Connection</span>
+              <button id="expandMapBtn" aria-label="Expand Map"><i class="fas fa-expand-alt"></i></button>
+            </div>
+            <div id="liveTelemetryMap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="projectDashboardSpa" class="spa-modal-overlay">
+    <div class="spa-dashboard-window">
+      <header class="spa-navbar">
+        <div class="spa-repo-identity">
+          <i class="fab fa-github font-icon"></i>
+          <span class="repo-owner" id="spaRepoOwner">avula-sreenu-dev</span>
+          <span class="repo-divider">/</span>
+          <span id="spaRepoName" class="repo-current-name">Voxa</span>
+          <span class="repo-badge">Public</span>
+        </div>
+        <div class="spa-navbar-controls">
+          <button id="themeToggleBtn" class="spa-ctrl-btn" title="Toggle Editor Theme"><i class="fas fa-moon"></i></button>
+          <button id="closeDashboardBtn" class="spa-ctrl-btn close-action" title="Exit Dashboard"><i class="fas fa-times"></i></button>
+        </div>
+      </header>
+
+      <div class="spa-dashboard-layout">
+        <aside class="spa-sidebar">
+          <h3>Repositories</h3>
+          <ul id="spaRepoSelectorList"></ul>
+
+          <h3 class="files-heading">Files</h3>
+          <ul id="spaFileTreeList" class="file-tree-list"></ul>
+        </aside>
+
+        <main class="spa-workspace-panel theme-dark" id="workspaceThemeContainer">
+          <div class="repo-meta-strip">
+            <div class="branch-selector">
+              <i class="fas fa-code-branch"></i> <strong>main</strong>
+            </div>
+            <button id="spaDownloadZipBtn" class="btn-git-action"><i class="fas fa-download"></i> Download ZIP</button>
+          </div>
+
+          <div class="spa-tab-bar" id="spaTabBar">
+            <button class="spa-tab active" data-tab="readme"><i class="fas fa-book-open"></i> README.md</button>
+          </div>
+
+          <div class="repo-readme-container">
+            <div class="readme-card" id="spaTabReadme">
+              <div class="readme-body-content">
+                <h1 id="spaProjectTitle" class="project-title-h1">Project Heading</h1>
+                <hr class="title-divider" />
+
+                <section class="readme-block">
+                  <h2><i class="fas fa-info-circle"></i> Description</h2>
+                  <p id="spaProjectDesc">Project description text goes here.</p>
+                </section>
+
+                <section class="readme-block">
+                  <h2><i class="fas fa-layer-group"></i> Architecture &amp; Tech Stack</h2>
+                  <div id="spaTechStackContainer" class="tech-stack-flex"></div>
+                </section>
+
+                <section class="readme-block">
+                  <h2><i class="fas fa-chart-line"></i> Performance Metrics &amp; Results</h2>
+                  <div class="metrics-display-box">
+                    <span class="accuracy-label">Target Evaluation Metrics:</span>
+                    <span id="spaAccuracyValue" class="accuracy-badge">94.2%</span>
+                  </div>
+                  <div id="spaProjectVisuals" class="visuals-gallery"></div>
+                </section>
+
+                <section class="readme-block">
+                  <h2><i class="fas fa-terminal"></i> Deployment &amp; Installation Instructions</h2>
+                  <pre class="code-terminal-block"><code id="spaInstallationCode"># Clone repo</code></pre>
+                </section>
+              </div>
+            </div>
+
+            <div class="readme-card file-view-card" id="spaTabFile" style="display:none;">
+              <div class="file-view-header">
+                <i class="fas fa-file-code"></i> <span id="spaActiveFileName">file</span>
+                <span class="read-only-badge">read only</span>
+              </div>
+              <pre class="editor-code-view"><code id="spaSourceCodeDisplay"># Select a file from the sidebar</code></pre>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="mapFullscreenOverlay" class="map-fullscreen-modal">
+    <button id="minimizeMapBtn"><i class="fas fa-compress-alt"></i> Exit Full Globe View</button>
+    <div id="fullscreenMapContainer"></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-social">
+        <a href="https://github.com/avula-sreenu-dev" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/REPLACE-WITH-YOUR-LINKEDIN" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="https://leetcode.com/REPLACE-WITH-YOUR-LEETCODE" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+        <a href="https://instagram.com/REPLACE-WITH-YOUR-INSTAGRAM" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:REPLACE-WITH-YOUR-EMAIL@example.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>© <span id="footerYear">2026</span> Sreenivasulu Avula. All systems operational.</p>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Scroll to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
